@@ -16,9 +16,9 @@
 
 [查看详情](https://license.pub/0pl/)
 
-### 1PL - One Public License（传染性公共许可证）
+### 1PL - 1号公共许可证 / One Public License
 
-类似 GPL，具有传染性。
+类似 GPL，具有互惠性（Copyleft）。
 
 - 源代码公开：分发时必须提供源代码
 - 传染性：衍生作品必须使用相同许可证

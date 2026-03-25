@@ -1,4 +1,4 @@
-# One Public License（传染性公共许可证）
+# 1号公共许可证 (1PL) / One Public License
 
 **Version 1.0, March 2026**
 
@@ -28,7 +28,7 @@
 
 2.2 上述授权是全球性的、免费的、非独占的、永久的和不可撤销的，仅限于本软件的版权期限内。
 
-### 第 3 条 源代码要求（传染性条款）
+### 第 3 条 源代码要求（Copyleft 条款）
 
 3.1 如果您分发本软件的可执行形式或目标代码形式，您必须：
 - (a) 同时提供完整的源代码，或
@@ -39,7 +39,7 @@
 - (b) 包含本许可证的完整副本；
 - (c) 在显著位置声明该作品是基于本软件的衍生作品。
 
-3.3 **【传染性】**任何包含本软件或基于本软件的部分、修改、翻译的更大作品，整体必须采用本许可证进行许可。此要求确保自由的传递不被中断。
+3.3 **【Copyleft】**任何包含本软件或基于本软件的部分、修改、翻译的更大作品，整体必须采用本许可证进行许可。此要求确保自由的传递不被中断。
 
 ### 第 4 条 专利授权
 
@@ -104,7 +104,7 @@ This license applies to any software and associated documentation (the "Software
 - (b) include a complete copy of this License;
 - (c) prominently state that the work is based on or derived from the Software.
 
-3.3 **[Copyleft]** Any larger work that includes or is based on any portion of this Software, whether modified or translated, must as a whole be licensed under this License. This requirement ensures that freedom is passed on without interruption.
+3.3 **[Reciprocal]** Any larger work that includes or is based on any portion of this Software, whether modified or translated, must as a whole be licensed under this License. This requirement ensures that freedom is passed on without interruption.
 
 ### Article 4 - Patent License
 

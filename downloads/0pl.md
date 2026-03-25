@@ -1,4 +1,4 @@
-# Zero Public License（零要求公共许可证）
+# 0号公共许可证 (0PL) / Zero Public License
 
 **Version 1.0, March 2026**
 
