@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>License.pub - 开源许可证集合</title>
-  <meta name="description" content="简洁、实用的开源许可证集合，提供中英文双版本：0号公共许可证 (0PL)、1号公共许可证 (1PL)">
+  <meta name="description" content="简洁、实用的开源许可证集合，提供中英文双版本：0号公共许可证 (0PL)、1号公共许可证 (1PL) 及 1PL 运行时例外">
   <link rel="stylesheet" href="css/style.css">
   <link rel="canonical" href="https://license.pub">
 </head>
@@ -32,6 +32,12 @@
           <h3>我要保护开源精神</h3>
           <p>衍生作品必须保持开源</p>
           <span class="choice-link">选择 1PL →</span>
+        </div>
+        <div class="choice-card" onclick="location.href='1pl-runtime-exception/'">
+          <div class="choice-icon">⚙️</div>
+          <h3>我要保护编译器开源，但不传染用户应用</h3>
+          <p>编译器与运行时库互惠开源，用户编译产物可闭源商用</p>
+          <span class="choice-link">1PL + 运行时例外 →</span>
         </div>
       </div>
     </section>
@@ -81,6 +87,26 @@
           </div>
           <a href="1pl/" class="btn btn-primary">查看完整文本</a>
         </article>
+
+        <article class="license-card featured">
+          <div class="license-badge copyleft">编译器 / 运行时</div>
+          <h2>1PL + 运行时例外</h2>
+          <p class="subtitle">1PL WITH Runtime Library Exception · 互惠 + 产物自由</p>
+          <div class="license-desc">
+            <p>对标 GCC Runtime Library Exception：编译器及运行时库改进必须按 1PL 开源，通过合格编译流程生成并链接/打包运行时库的应用可自由闭源商用。</p>
+            <ul class="feature-list">
+              <li>✅ 编译器与运行库互惠开源</li>
+              <li>✅ 用户编译产物可闭源商用</li>
+              <li>✅ 专利授权（继承 1PL）</li>
+              <li>✅ 防闭源 IR 插件规避</li>
+            </ul>
+            <ul class="feature-list conditions">
+              <li>⚠️ 配套 1PL 第 7 条使用</li>
+              <li>⚠️ 改运行时库本身仍须开源</li>
+            </ul>
+          </div>
+          <a href="1pl-runtime-exception/" class="btn btn-primary">查看完整例外文本</a>
+        </article>
       </div>
     </section>
 
@@ -94,6 +120,7 @@
               <th>特性</th>
               <th><a href="0pl/">0PL</a></th>
               <th><a href="1pl/">1PL</a></th>
+              <th><a href="1pl-runtime-exception/">1PL + 运行时例外</a></th>
             </tr>
           </thead>
           <tbody>
@@ -101,9 +128,11 @@
               <td>商业使用</td>
               <td class="yes">✓</td>
               <td class="yes">✓</td>
+              <td class="yes">✓</td>
             </tr>
             <tr>
               <td>修改</td>
+              <td class="yes">✓</td>
               <td class="yes">✓</td>
               <td class="yes">✓</td>
             </tr>
@@ -111,14 +140,17 @@
               <td>分发</td>
               <td class="yes">✓</td>
               <td class="yes">✓</td>
+              <td class="yes">✓</td>
             </tr>
             <tr>
               <td>闭源使用</td>
               <td class="yes">✓</td>
               <td class="no">✗</td>
+              <td class="yes">✓（仅编译产物）</td>
             </tr>
             <tr>
               <td>网络服务</td>
+              <td class="yes">✓</td>
               <td class="yes">✓</td>
               <td class="yes">✓</td>
             </tr>
@@ -126,21 +158,25 @@
               <td>专利授权</td>
               <td class="no">✗</td>
               <td class="yes">✓</td>
+              <td class="yes">✓</td>
             </tr>
             <tr>
               <td>相同许可证要求</td>
               <td class="no">✗</td>
               <td class="yes">✓</td>
+              <td class="yes">✓（编译器/运行库）</td>
             </tr>
             <tr>
               <td>互惠性（衍生作品需相同许可）</td>
               <td class="no">✗</td>
               <td class="yes">✓</td>
+              <td class="yes">✓（主体互惠）</td>
             </tr>
             <tr>
               <td>适合场景</td>
               <td>库、工具、随意分享</td>
               <td>应用、框架、保护开源</td>
+              <td>编译器、语言运行时、代码生成器</td>
             </tr>
           </tbody>
         </table>
@@ -178,6 +214,10 @@
           <p>0PL 比 MIT 更宽松（没有署名要求），1PL 与 GPL 类似但条款更简洁。两者都提供中英文双版本。</p>
         </details>
         <details>
+          <summary>什么是 1PL 运行时例外？它与 GCC Runtime Library Exception 有何关系？</summary>
+          <p>1PL 第 7 条允许版权持有人通过独立例外文件放宽部分模块的传染范围。配套的 1PL 运行时例外对标 GCC Runtime Library Exception 3.1：保留编译器与运行时库本身的互惠开源，同时允许用户经合格编译流程打包运行时库分发的独立应用选择任意许可证（含闭源商业），且堵死了借助闭源插件篡改编译器中间表示（IR）规避互惠的后门。</p>
+        </details>
+        <details>
           <summary>可以修改许可证文本吗？</summary>
           <p>0PL 和 1PL 的文本属于公共领域，您可以自由修改。但修改后的许可证不能再称为 0PL 或 1PL。</p>
         </details>
@@ -193,6 +233,8 @@
         <a href="0pl/">0PL 许可证</a>
         <span class="divider">·</span>
         <a href="1pl/">1PL 许可证</a>
+        <span class="divider">·</span>
+        <a href="1pl-runtime-exception/">1PL 运行时例外</a>
         <span class="divider">·</span>
         <a href="https://github.com/liuchong/license" target="_blank" rel="noopener">GitHub</a>
       </div>

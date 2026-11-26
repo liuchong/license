@@ -88,15 +88,34 @@
 6.2 本许可证的终止不影响您根据本许可证已合法分发的副本的效力。
 
 
-第 7 条 其他条款
+第 7 条 附加许可与例外
 --------------------------------------------------------------------------------
 
-7.1 您在分发本软件时不得修改本许可证的条款。
+7.1 "附加许可"指版权持有人通过独立书面条款或例外文件对本许可证部分条件作出的
+    放宽补充（例如运行时库与编译产物例外）。附加许可不得在保留本许可证核心
+    自由之外额外附加更严格的限制。
 
-7.2 如果本许可证的任何条款被认定为不可执行，该条款应被修改至最小必要
+7.2 若附加许可仅明确适用于本软件的部分模块（例如运行时库、标准库、头文件或
+    平台适配层），该部分可在其约定范围内单独适用该附加许可，而本软件其余部分
+    仍完整受本许可证约束，不因局部附加许可而弱化主体 Copyleft 义务。
+
+7.3 适用附加许可的目录、模块或源代码应当保留清晰指向对应例外文本的声明。下游
+    分发者在分发本软件或衍生作品时，可自行决定移除任何附加许可并回归纯 1PL
+    授权，但不得增设新的限制条款。
+
+
+第 8 条 其他条款
+--------------------------------------------------------------------------------
+
+8.1 除版权持有人依据第 7 条附带的合法附加许可外，您在分发本软件时不得修改
+    本许可证的条款；上述合法附加许可与本许可证合并构成本软件适用部分的完整
+    授权。
+
+8.2 如果本许可证的任何条款被认定为不可执行，该条款应被修改至最小必要
     程度以使其可执行，其余条款仍完全有效。
 
-7.3 本许可证构成您与版权持有人之间关于本软件的完整协议。
+8.3 本许可证（含版权持有人依第 7 条附带的适用附加许可）构成您与版权持有人之间
+    关于本软件的完整协议。
 
 
 ================================================================================
@@ -208,14 +227,42 @@ may be reinstated by the copyright holder.
 lawfully distributed by You prior to termination.
 
 
-Article 7 - Miscellaneous
+Article 7 - Additional Permissions and Exceptions
 --------------------------------------------------------------------------------
 
-7.1 You may not modify the terms of this License when distributing the Software.
+7.1 "Additional Permissions" mean terms issued by the copyright holder through
+    a separate written instrument or exception document that supplement this
+    License by relaxing one or more of its conditions (such as a Runtime Library
+    and compilation-output exception). Additional Permissions shall not impose
+    any stricter non-permissive restrictions.
 
-7.2 If any provision of this License is held to be unenforceable, such provision
-shall be reformed only to the extent necessary to make it enforceable, and the
-remaining provisions shall remain in full force and effect.
+7.2 Where Additional Permissions explicitly apply only to specific portions of
+    the Software (such as runtime libraries, standard libraries, header files,
+    or platform adapters), those portions may be used separately under such
+    Additional Permissions within their stated scope, while the remainder of
+    the Software remains fully governed by this License without weakening its
+    Copyleft obligations.
 
-7.3 This License constitutes the entire agreement between You and the copyright
-holder concerning the Software.
+7.3 Any directory, module, or source file covered by Additional Permissions
+    shall retain a clear notice referencing the applicable exception document.
+    When distributing the Software or Derivative Works, a downstream distributor
+    may at its option remove any Additional Permissions and convey purely under
+    1PL, but may not add further restrictions.
+
+
+Article 8 - Miscellaneous
+--------------------------------------------------------------------------------
+
+8.1 Except for valid Additional Permissions attached by the copyright holder
+    pursuant to Article 7, You may not modify the terms of this License when
+    distributing the Software. Any such valid Additional Permissions, together
+    with this License, constitute the governing grant for the covered portions of
+    the Software.
+
+8.2 If any provision of this License is held to be unenforceable, such provision
+    shall be reformed only to the extent necessary to make it enforceable, and
+    the remaining provisions shall remain in full force and effect.
+
+8.3 This License (together with any applicable Additional Permissions granted
+    under Article 7) constitutes the entire agreement between You and the
+    copyright holder concerning the Software.
