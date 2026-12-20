@@ -87,6 +87,9 @@ body {
 }
 
 .choice-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
   background: var(--color-card);
   border-radius: var(--radius);
   padding: 32px 24px;
@@ -548,6 +551,59 @@ footer {
   color: var(--color-text);
 }
 
+.usage-guide {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-top: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--color-border);
+}
+
+.usage-guide h2 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  color: var(--color-text);
+}
+
+.usage-guide p {
+  color: var(--color-text-secondary);
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.usage-guide p:last-child {
+  margin-bottom: 0;
+}
+
+.usage-guide code {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: "SF Mono", Monaco, Inconsolata, "Fira Code", "Noto Sans Mono", monospace;
+  font-size: 0.85em;
+  color: var(--color-text);
+}
+
+.usage-code {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  font-family: "SF Mono", Monaco, Inconsolata, "Fira Code", "Noto Sans Mono", monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.usage-code:last-child {
+  margin-bottom: 0;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 640px) {
   .hero {
@@ -599,6 +655,7 @@ footer {
   .faq,
   .back-link,
   .license-actions,
+  .usage-guide,
   footer {
     display: none;
   }

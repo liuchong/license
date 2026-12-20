@@ -21,24 +21,24 @@
     <section class="selector">
       <h2>🎯 快速选择</h2>
       <div class="choice-cards">
-        <div class="choice-card" onclick="location.href='0pl/'">
+        <a class="choice-card" href="0pl/">
           <div class="choice-icon">🆓</div>
           <h3>我要最大程度的自由</h3>
           <p>允许闭源商用，无任何限制</p>
           <span class="choice-link">选择 0PL →</span>
-        </div>
-        <div class="choice-card" onclick="location.href='1pl/'">
+        </a>
+        <a class="choice-card" href="1pl/">
           <div class="choice-icon">🔒</div>
           <h3>我要保护开源精神</h3>
           <p>衍生作品必须保持开源</p>
           <span class="choice-link">选择 1PL →</span>
-        </div>
-        <div class="choice-card" onclick="location.href='1pl-runtime-exception/'">
+        </a>
+        <a class="choice-card" href="1pl-runtime-exception/">
           <div class="choice-icon">⚙️</div>
           <h3>我要保护编译器开源，但不传染用户应用</h3>
           <p>编译器与运行时库互惠开源，用户编译产物可闭源商用</p>
           <span class="choice-link">1PL + 运行时例外 →</span>
-        </div>
+        </a>
       </div>
     </section>
 
@@ -51,7 +51,7 @@
           <h2>0PL</h2>
           <p class="subtitle">0号公共许可证 / Zero Public License</p>
           <div class="license-desc">
-            <p>类似 WTFPL，但更文明正式。允许你做任何事情，没有任何要求。</p>
+            <p>类似 WTFPL，但更文明正式。允许你做任何事情，没有任何附加条件。</p>
             <ul class="feature-list">
               <li>✅ 商业使用</li>
               <li>✅ 修改</li>
@@ -71,17 +71,17 @@
           <h2>1PL</h2>
           <p class="subtitle">1号公共许可证 / One Public License · 互惠</p>
           <div class="license-desc">
-            <p>类似 GPL，具有互惠性（Copyleft）。确保自由可以传递下去，开源精神永存。</p>
+            <p>类似 GPL，但条款更简洁且自带中英文双版本。内置系统库与聚合体豁免、贡献者最小专利授权、首次违约 30 日自动治愈期与版本升级机制。</p>
             <ul class="feature-list">
               <li>✅ 商业使用</li>
               <li>✅ 修改</li>
               <li>✅ 分发</li>
-              <li>✅ 专利授权</li>
+              <li>✅ 专利授权与 30 日治愈期</li>
               <li>❌ 闭源（必须开源）</li>
             </ul>
             <ul class="feature-list conditions">
               <li>⚠️ 相同许可证</li>
-              <li>⚠️ 源代码公开</li>
+              <li>⚠️ 对应源代码公开</li>
               <li>⚠️ 变更声明</li>
             </ul>
           </div>
@@ -93,12 +93,12 @@
           <h2>1PL + 运行时例外</h2>
           <p class="subtitle">1PL WITH Runtime Library Exception · 互惠 + 产物自由</p>
           <div class="license-desc">
-            <p>对标 GCC Runtime Library Exception：编译器及运行时库改进必须按 1PL 开源，通过合格编译流程生成并链接/打包运行时库的应用可自由闭源商用。</p>
+            <p>对标 GCC Runtime Library Exception：编译器、解释器及运行时库改进必须按 1PL 开源，经合格编译流程生成或直接引用运行时库的应用产物可自由闭源商用。</p>
             <ul class="feature-list">
               <li>✅ 编译器与运行库互惠开源</li>
               <li>✅ 用户编译产物可闭源商用</li>
               <li>✅ 专利授权（继承 1PL）</li>
-              <li>✅ 防闭源 IR 插件规避</li>
+              <li>✅ 防闭源内部 IR 插件规避</li>
             </ul>
             <ul class="feature-list conditions">
               <li>⚠️ 配套 1PL 第 7 条使用</li>
@@ -146,7 +146,7 @@
               <td>闭源使用</td>
               <td class="yes">✓</td>
               <td class="no">✗</td>
-              <td class="yes">✓（仅编译产物）</td>
+              <td class="yes">✓（仅应用组合产物）</td>
             </tr>
             <tr>
               <td>网络服务</td>
@@ -176,7 +176,7 @@
               <td>适合场景</td>
               <td>库、工具、随意分享</td>
               <td>应用、框架、保护开源</td>
-              <td>编译器、语言运行时、代码生成器</td>
+              <td>编译器、解释器、语言运行时</td>
             </tr>
           </tbody>
         </table>
@@ -195,12 +195,12 @@
         <div class="step">
           <div class="step-num">2</div>
           <h4>添加 LICENSE 文件</h4>
-          <p>复制许可证文本，保存为项目根目录下的 LICENSE 文件</p>
+          <p>复制纯净许可证文本，保存为项目根目录下的 LICENSE 文件</p>
         </div>
         <div class="step">
           <div class="step-num">3</div>
           <h4>声明许可证</h4>
-          <p>在 README 和源代码头部添加许可证声明</p>
+          <p>在 README、源代码头部和包清单中按规范标注许可证与 SPDX 标识</p>
         </div>
       </div>
     </section>
@@ -211,15 +211,23 @@
       <div class="faq-list">
         <details>
           <summary>这两个许可证与 MIT、GPL 有什么区别？</summary>
-          <p>0PL 比 MIT 更宽松（没有署名要求），1PL 与 GPL 类似但条款更简洁。两者都提供中英文双版本。</p>
+          <p>0PL 比 MIT 更宽松（不强制保留署名或版权声明）。1PL 与 GPL 类似但条款更简洁，包含系统库与聚合体豁免、贡献者最小专利授权、首次违约 30 日自动治愈期、版本升级规则与双语效力说明；但不包含 GPLv3 的硬件防锁定（Anti-Tivoization）条款。</p>
+        </details>
+        <details>
+          <summary>在 Cargo.toml、package.json 或 SBOM 中应该怎么标识？</summary>
+          <p>按 SPDX Annex D 自定义标识规范，推荐使用 <code>LicenseRef-0PL-1.0</code>、<code>LicenseRef-1PL-1.0</code>、<code>LicenseRef-1PL-1.0-or-later</code> 以及 <code>LicenseRef-1PL-Runtime-Exception-1.0</code>。Rust 项目请在 <code>Cargo.toml</code> 中使用 <code>license-file = "LICENSE"</code>；npm 项目可使用 <code>"license": "SEE LICENSE IN LICENSE"</code>（双许可项目可在说明中同时列明 <code>GPL-3.0-or-later OR LicenseRef-1PL-1.0-or-later</code>）。</p>
         </details>
         <details>
           <summary>什么是 1PL 运行时例外？它与 GCC Runtime Library Exception 有何关系？</summary>
-          <p>1PL 第 7 条允许版权持有人通过独立例外文件放宽部分模块的传染范围。配套的 1PL 运行时例外对标 GCC Runtime Library Exception 3.1：保留编译器与运行时库本身的互惠开源，同时允许用户经合格编译流程打包运行时库分发的独立应用选择任意许可证（含闭源商业），且堵死了借助闭源插件篡改编译器中间表示（IR）规避互惠的后门。</p>
+          <p>1PL 第 7 条允许版权持有人通过独立例外文件放宽部分模块的传染范围。配套的 1PL 运行时例外对标 GCC Runtime Library Exception 3.1：保留编译器、解释器与运行时库本身的互惠开源，同时允许用户经合格编译流程生成或直接引用运行时库的独立应用选择任意许可证（含闭源商业），并堵住了借助闭源插件篡改编译器内部中间表示（Compiler-Internal IR）规避互惠的后门；公开虚拟机字节码、常规系统链接器、前端打包压缩器及运行期 JIT 均不受误伤。</p>
         </details>
         <details>
           <summary>可以修改许可证文本吗？</summary>
-          <p>0PL 和 1PL 的文本属于公共领域，您可以自由修改。但修改后的许可证不能再称为 0PL 或 1PL。</p>
+          <p>可以原样复制和分发这些许可证文档。您也可以修改本文档以创建其他许可证，但按各文档顶部元声明规定，必须移除 0PL、1PL、Zero/One Public License、1PL Runtime Library Exception 及 license.pub 等全部名称与标识，且不得明示或暗示修改后的文本为原许可证。</p>
+        </details>
+        <details>
+          <summary>中英文版本有分歧时以哪个为准？</summary>
+          <p>0PL、1PL 与 1PL 运行时例外均明确约定中英文版本具有同等法律效力；如两者在解释上存在分歧，以中文版本为准。</p>
         </details>
         <details>
           <summary>这些许可证有法律效力吗？</summary>
@@ -238,7 +246,7 @@
         <span class="divider">·</span>
         <a href="https://github.com/liuchong/license" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <p class="copyright">本网站内容采用 0PL 许可证发布</p>
+      <p class="copyright">本网站内容采用 0PL 发布（见仓库根 LICENSE）· 许可证文本允许原样复制，修改须移除原名称</p>
     </footer>
   </div>
 </body>
