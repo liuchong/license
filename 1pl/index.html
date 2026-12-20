@@ -10,24 +10,49 @@
 </head>
 <body>
   <div class="container">
-    <a href="../" class="back-link">← 返回首页</a>
+    <nav class="page-nav">
+      <a href="../" class="back-link">← 返回首页</a>
+      <a href="../" class="site-mark">License.pub</a>
+    </nav>
 
     <div class="license-header">
+      <div class="license-header-badge">
+        <span class="license-badge badge-copyleft">互惠</span>
+      </div>
       <h1>1PL - One Public License</h1>
       <p class="version">版本 1.0（2026 年 12 月）· One Public License (1PL)</p>
       <p>1PL 是一款互惠（Copyleft）开源许可证：确保分发本软件或其衍生作品时以相同许可证提供完整对应源代码；内置系统库与聚合体豁免、贡献者最小专利授权、首次违约 30 日自动治愈期、版本升级规则与双语效力说明。</p>
-      <p style="margin-top: 8px; color: var(--color-text-secondary); font-size: 0.95rem;">如果您的项目是编译器、解释器、语言工具链或代码生成器，需允许用户按自有许可分发生成的目标程序与运行时库，可依据第 7 条搭配使用 <a href="../1pl-runtime-exception/" style="color: var(--color-primary); font-weight: 600;">1PL 运行时与编译产物例外 →</a></p>
+      <p class="header-note">如果您的项目是编译器、解释器、语言工具链或代码生成器，需允许用户按自有许可分发生成的目标程序与运行时库，可依据第 7 条搭配使用 <a href="../1pl-runtime-exception/" class="inline-link">1PL 运行时与编译产物例外 →</a></p>
 
       <div class="license-actions">
-        <button onclick="copyLicense()" id="copyBtn" data-label="📋 复制">📋 复制</button>
-        <button onclick="downloadLicense()">⬇️ LICENSE</button>
-        <a href="../downloads/1pl.txt" download class="btn-download">📄 TXT</a>
-        <a href="../downloads/1pl.md" download class="btn-download">📝 Markdown</a>
-        <button onclick="window.print()">🖨️ 打印</button>
+        <button class="action-btn primary" onclick="copyLicense()" id="copyBtn" data-label="复制文本">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="btn-label">复制文本</span>
+        </button>
+        <button class="action-btn" onclick="downloadLicense()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>LICENSE</span>
+        </button>
+        <a href="../downloads/1pl.txt" download class="action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>TXT</span>
+        </a>
+        <a href="../downloads/1pl.md" download class="action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          <span>Markdown</span>
+        </a>
+        <button class="action-btn" onclick="window.print()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>打印</span>
+        </button>
       </div>
     </div>
 
     <div class="license-content">
+      <div class="license-file-bar">
+        <span class="license-file-name">LICENSE · 1PL v1.0</span>
+        <span>中英双语纯净正文</span>
+      </div>
       <pre class="license-text" id="licenseText">================================================================================
                                1号公共许可证 (1PL)
                                One Public License
@@ -498,21 +523,22 @@ GPL-3.0-or-later OR LicenseRef-1PL-1.0-or-later</pre>
     function copyLicense() {
       const text = document.getElementById('licenseText').textContent;
       const btn = document.getElementById('copyBtn');
-      const originalLabel = btn.dataset.label || btn.textContent;
+      const label = btn.querySelector('.btn-label');
+      const originalLabel = btn.dataset.label || label.textContent;
       navigator.clipboard.writeText(text).then(() => {
         if (copyTimer) clearTimeout(copyTimer);
-        btn.textContent = '✓ 已复制';
+        label.textContent = '已复制';
         btn.classList.add('copied');
         copyTimer = setTimeout(() => {
-          btn.textContent = originalLabel;
+          label.textContent = originalLabel;
           btn.classList.remove('copied');
           copyTimer = null;
         }, 2000);
       }).catch(() => {
         if (copyTimer) clearTimeout(copyTimer);
-        btn.textContent = '复制失败，请下载 TXT';
+        label.textContent = '复制失败';
         copyTimer = setTimeout(() => {
-          btn.textContent = originalLabel;
+          label.textContent = originalLabel;
           copyTimer = null;
         }, 2500);
       });

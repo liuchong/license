@@ -10,23 +10,48 @@
 </head>
 <body>
   <div class="container">
-    <a href="../" class="back-link">← 返回首页</a>
+    <nav class="page-nav">
+      <a href="../" class="back-link">← 返回首页</a>
+      <a href="../" class="site-mark">License.pub</a>
+    </nav>
 
     <div class="license-header">
+      <div class="license-header-badge">
+        <span class="license-badge badge-permissive">宽松</span>
+      </div>
       <h1>0PL - Zero Public License</h1>
       <p class="version">版本 1.0（2026 年 12 月）· Zero Public License (0PL)</p>
       <p>0PL 是一款极度宽松的许可证。它对软件的使用、修改和分发没有任何附加条件，连保留署名或版权声明都不强制要求。适合希望代码被最大程度自由使用，又不想使用粗俗语言的场合。</p>
 
       <div class="license-actions">
-        <button onclick="copyLicense()" id="copyBtn" data-label="📋 复制">📋 复制</button>
-        <button onclick="downloadLicense()">⬇️ LICENSE</button>
-        <a href="../downloads/0pl.txt" download class="btn-download">📄 TXT</a>
-        <a href="../downloads/0pl.md" download class="btn-download">📝 Markdown</a>
-        <button onclick="window.print()">🖨️ 打印</button>
+        <button class="action-btn primary" onclick="copyLicense()" id="copyBtn" data-label="复制文本">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="btn-label">复制文本</span>
+        </button>
+        <button class="action-btn" onclick="downloadLicense()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>LICENSE</span>
+        </button>
+        <a href="../downloads/0pl.txt" download class="action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>TXT</span>
+        </a>
+        <a href="../downloads/0pl.md" download class="action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          <span>Markdown</span>
+        </a>
+        <button class="action-btn" onclick="window.print()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>打印</span>
+        </button>
       </div>
     </div>
 
     <div class="license-content">
+      <div class="license-file-bar">
+        <span class="license-file-name">LICENSE · 0PL v1.0</span>
+        <span>中英双语纯净正文</span>
+      </div>
       <pre class="license-text" id="licenseText">================================================================================
                                0号公共许可证 (0PL)
                               Zero Public License
@@ -106,21 +131,22 @@ LicenseRef-0PL-1.0</pre>
     function copyLicense() {
       const text = document.getElementById('licenseText').textContent;
       const btn = document.getElementById('copyBtn');
-      const originalLabel = btn.dataset.label || btn.textContent;
+      const label = btn.querySelector('.btn-label');
+      const originalLabel = btn.dataset.label || label.textContent;
       navigator.clipboard.writeText(text).then(() => {
         if (copyTimer) clearTimeout(copyTimer);
-        btn.textContent = '✓ 已复制';
+        label.textContent = '已复制';
         btn.classList.add('copied');
         copyTimer = setTimeout(() => {
-          btn.textContent = originalLabel;
+          label.textContent = originalLabel;
           btn.classList.remove('copied');
           copyTimer = null;
         }, 2000);
       }).catch(() => {
         if (copyTimer) clearTimeout(copyTimer);
-        btn.textContent = '复制失败，请下载 TXT';
+        label.textContent = '复制失败';
         copyTimer = setTimeout(() => {
-          btn.textContent = originalLabel;
+          label.textContent = originalLabel;
           copyTimer = null;
         }, 2500);
       });

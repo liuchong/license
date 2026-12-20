@@ -10,23 +10,48 @@
 </head>
 <body>
   <div class="container">
-    <a href="../" class="back-link">← 返回首页</a>
+    <nav class="page-nav">
+      <a href="../" class="back-link">← 返回首页</a>
+      <a href="../" class="site-mark">License.pub</a>
+    </nav>
 
     <div class="license-header">
+      <div class="license-header-badge">
+        <span class="license-badge badge-exception">编译器 / 运行时</span>
+      </div>
       <h1>1PL 运行时与编译产物例外</h1>
-      <p class="version">版本 1.0（2026 年 12 月）· 1PL Runtime Library Exception（配套 <a href="../1pl/" style="color: var(--color-primary);">1PL 第 7 条</a>）</p>
+      <p class="version">版本 1.0（2026 年 12 月）· 1PL Runtime Library Exception（配套 <a href="../1pl/" class="inline-link">1PL 第 7 条</a>）</p>
       <p>面向编译器、解释器、编程语言运行时、标准库、加载器与代码生成工具的附加许可：编译器及运行时库本身的修改必须按 1PL 回馈开源，而用户通过合格编译流程生成或直接引用受覆盖运行时库的应用产物可按自有条款（包括闭源商业许可）自由分发。</p>
 
       <div class="license-actions">
-        <button onclick="copyLicense()" id="copyBtn" data-label="📋 复制">📋 复制</button>
-        <button onclick="downloadLicense()">⬇️ COPYING.RUNTIME</button>
-        <a href="../downloads/1pl-runtime-exception.txt" download class="btn-download">📄 TXT</a>
-        <a href="../downloads/1pl-runtime-exception.md" download class="btn-download">📝 Markdown</a>
-        <button onclick="window.print()">🖨️ 打印</button>
+        <button class="action-btn primary" onclick="copyLicense()" id="copyBtn" data-label="复制文本">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="btn-label">复制文本</span>
+        </button>
+        <button class="action-btn" onclick="downloadLicense()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>COPYING.RUNTIME</span>
+        </button>
+        <a href="../downloads/1pl-runtime-exception.txt" download class="action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>TXT</span>
+        </a>
+        <a href="../downloads/1pl-runtime-exception.md" download class="action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          <span>Markdown</span>
+        </a>
+        <button class="action-btn" onclick="window.print()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>打印</span>
+        </button>
       </div>
     </div>
 
     <div class="license-content">
+      <div class="license-file-bar">
+        <span class="license-file-name">COPYING.RUNTIME · 1PL Exception v1.0</span>
+        <span>中英双语纯净正文</span>
+      </div>
       <pre class="license-text" id="licenseText">================================================================================
                             1PL 运行时与编译产物例外
                          1PL Runtime Library Exception
@@ -233,21 +258,22 @@ Article 3 - No Weakening of Copyleft and Language
     function copyLicense() {
       const text = document.getElementById('licenseText').textContent;
       const btn = document.getElementById('copyBtn');
-      const originalLabel = btn.dataset.label || btn.textContent;
+      const label = btn.querySelector('.btn-label');
+      const originalLabel = btn.dataset.label || label.textContent;
       navigator.clipboard.writeText(text).then(() => {
         if (copyTimer) clearTimeout(copyTimer);
-        btn.textContent = '✓ 已复制';
+        label.textContent = '已复制';
         btn.classList.add('copied');
         copyTimer = setTimeout(() => {
-          btn.textContent = originalLabel;
+          label.textContent = originalLabel;
           btn.classList.remove('copied');
           copyTimer = null;
         }, 2000);
       }).catch(() => {
         if (copyTimer) clearTimeout(copyTimer);
-        btn.textContent = '复制失败，请下载 TXT';
+        label.textContent = '复制失败';
         copyTimer = setTimeout(() => {
-          btn.textContent = originalLabel;
+          label.textContent = originalLabel;
           copyTimer = null;
         }, 2500);
       });
